@@ -1,0 +1,18 @@
+{
+  "name": "logic-slice-geometry",
+  "version": "3.0.0",
+  "description": "Precision neon geometry puzzle game with exact polygon clipping, 15 levels, hint system, and per-level best accuracy tracking.",
+  "main": "index.html",
+  "scripts": {
+    "test": "node --check script.js"
+  },
+  "keywords": [
+    "html5-canvas",
+    "javascript",
+    "geometry",
+    "puzzle-game",
+    "browser-game",
+    "web-audio"
+  ],
+  "license": "MIT"
+}

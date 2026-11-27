@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Logic Slice — Precision Geometry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="cyan">
+  <header class="hud-bar">
+    <button type="button" class="hud-pill pill-lvl" id="levelPill" title="Select Level">LVL <span id="levelNum">1</span></button>
+    <div class="hud-controls">
+      <button type="button" class="icon-btn" id="hintBtn" title="Show Hint" aria-label="Show Hint">💡</button>
+      <button type="button" class="icon-btn" id="statsBtn" title="Accuracy Stats" aria-label="Accuracy Stats">📊</button>
+      <button type="button" class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause">⏸</button>
+      <button type="button" class="icon-btn" id="restartBtn" title="Restart Level" aria-label="Restart">↻</button>
+      <button type="button" class="icon-btn" id="soundBtn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      <button type="button" class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙️</button>
+    </div>
+    <div class="hud-pill pill-star"><span class="star-icon">★</span> <span id="totalStars">0</span><span class="star-cap">/45</span></div>
+  </header>
+
+  <section class="target-card">
+    <div class="target-meta">
+      <span class="tier-pill" id="tierPill">NOVICE</span>
+      <span class="target-label">Target</span>
+      <span class="best-pill" id="bestAccPill">Best: —</span>
+      <span class="streak-pill hidden" id="streakPill">🔥 STREAK x2</span>
+    </div>
+    <div class="target-title" id="targetTitle">Cut exactly 50%</div>
+  </section>
+
+  <div class="prompt-text" id="promptText">Calculate your cut carefully</div>
+
+  <div class="stage-wrap" id="stageWrap">
+    <canvas id="gameCanvas"></canvas>
+  </div>
+
+  <div class="action-bar">
+    <button type="button" class="btn btn-secondary hidden" id="retryBtn">↻ Try Again</button>
+    <button type="button" class="btn btn-primary hidden" id="nextBtn">Next Level →</button>
+  </div>
+
+  <!-- Pause / Settings / Levels / Stats Modal -->
+  <div class="modal-backdrop" id="pauseModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Game Paused</h3>
+      <div id="pauseContent">
+        <div class="setting-row">
+          <span>Neon Theme</span>
+          <select id="themeSelect" class="select-input">
+            <option value="cyan">Neon Cyan</option>
+            <option value="crimson">Crimson ICE</option>
+            <option value="amber">Solar Amber</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>Sound Effects</span>
+          <button type="button" class="btn btn-secondary" id="modalSoundBtn">On</button>
+        </div>
+        <div class="setting-row">
+          <span>Center Guide Crosshair</span>
+          <button type="button" class="btn btn-secondary" id="guideToggleBtn">Off</button>
+        </div>
+        <div class="setting-row">
+          <span>Reset All Progress</span>
+          <button type="button" class="btn btn-secondary" id="resetAllBtn">Reset</button>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" id="resumeBtn">Resume</button>
+        </div>
+      </div>
+
+      <div id="levelSelectContent" class="hidden">
+        <div class="level-grid" id="levelGrid"></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="closeLevelBtn">Close</button>
+        </div>
+      </div>
+
+      <div id="statsContent" class="hidden">
+        <div class="stats-summary" id="statsSummary"></div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="closeStatsBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
